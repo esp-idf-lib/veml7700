@@ -39,7 +39,7 @@
 #define VEML7700_SHUTDOWN_MASK  (0x0001)
 #define VEML7700_SHUTDOWN_SHIFT (0)
 
-#define VEML7700_POWER_SAVING_MODE_MASK  (0x0060)
+#define VEML7700_POWER_SAVING_MODE_MASK  (0x0006)
 #define VEML7700_POWER_SAVING_MODE_SHIFT (1)
 
 #define VEML7700_POWER_SAVING_MODE_ENABLE_MASK  (0x0001)
@@ -220,12 +220,12 @@ esp_err_t veml7700_get_config(i2c_dev_t *dev, veml7700_config_t *config)
     config->gain = (config_data & VEML7700_GAIN_MASK) >> VEML7700_GAIN_SHIFT;
     config->integration_time = (config_data & VEML7700_INTEGRATION_TIME_MASK)
                                >> VEML7700_INTEGRATION_TIME_SHIFT;
-    config->integration_time = (config_data & VEML7700_PERSISTENCE_PROTECTION_MASK)
-                               >> VEML7700_PERSISTENCE_PROTECTION_SHIFT;
-    config->integration_time = (config_data & VEML7700_INTERRUPT_ENABLE_MASK)
+    config->persistence_protect = (config_data & VEML7700_PERSISTENCE_PROTECTION_MASK)
+                                  >> VEML7700_PERSISTENCE_PROTECTION_SHIFT;
+    config->interrupt_enable = (config_data & VEML7700_INTERRUPT_ENABLE_MASK)
                                >> VEML7700_INTERRUPT_ENABLE_SHIFT;
-    config->integration_time = (config_data & VEML7700_SHUTDOWN_MASK)
-                               >> VEML7700_SHUTDOWN_SHIFT;
+    config->shutdown = (config_data & VEML7700_SHUTDOWN_MASK)
+                       >> VEML7700_SHUTDOWN_SHIFT;
 
     config->power_saving_mode = (power_saving_data & VEML7700_POWER_SAVING_MODE_MASK)
                                 >> VEML7700_POWER_SAVING_MODE_SHIFT;
